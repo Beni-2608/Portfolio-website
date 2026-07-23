@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Benita Vimalathasan | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f172a;
+      --navy2:  #1e293b;
+      --teal:   #0ea5e9;
+      --teal2:  #38bdf8;
+      --light:  #f8fafc;
+      --muted:  #64748b;c:\Users\BENITA\Downloads\portfolio (1).html
+      --border: #e2e8f0;
+      --white:  #ffffff;
+      --green:  #10b981;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    /* ── Navigation ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.4rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal2); }
+
+    /* ── Sections shared ──────────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--teal);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding: 80px 2rem 4rem;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(14,165,233,0.15);
+      color: var(--teal2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      border: 1px solid rgba(14,165,233,0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name span { color: var(--teal2); }
+
+    .hero-statement {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: var(--teal2); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-outline:hover { border-color: var(--teal2); color: var(--teal2); transform: translateY(-1px); }
+
+    /* Photo frame */
+    .photo-frame {
+      position: relative;
+    }
+
+    .photo-frame::before {
+      display: none;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: grayscale(10%);
+    }
+
+    /* Placeholder photo if no image */
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal2);
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(14,165,233,0.2);
+    }
+
+    .photo-placeholder svg { width: 72px; height: 72px; opacity: 0.5; }
+    .photo-placeholder p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* ── About / Education ────────────────────────────────────── */
+    #education { background: var(--white); }
+
+    .edu-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 1.25rem;
+      align-items: start;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .edu-card:hover { box-shadow: 0 4px 20px rgba(14,165,233,0.1); transform: translateY(-2px); }
+
+    .edu-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(14,165,233,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-year {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(14,165,233,0.1);
+      color: var(--teal);
+      padding: 0.2rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    /* ── Projects ─────────────────────────────────────────────── */
+    #projects { background: var(--light); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-3px); }
+
+    .project-banner {
+      height: 8px;
+      background: linear-gradient(90deg, var(--teal), var(--green));
+    }
+
+    .project-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.875rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(14,165,233,0.1);
+      color: var(--teal);
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border: 1.5px solid var(--teal);
+      border-radius: 7px;
+      transition: all 0.2s;
+    }
+
+    .project-link:hover { background: var(--teal); color: var(--light rgb(86, 86, 244)); }
+
+    /* ── Achievements ─────────────────────────────────────────── */
+    #achievements { background: var(--white); }
+
+    .achievements-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .achievement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--light);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .achievement-item:hover { border-color: var(--teal); }
+
+    .achievement-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .achievement-title {
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .achievement-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* ── Contact ──────────────────────────────────────────────── */
+    #contact {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    #contact .section-title { color: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-intro {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 0.875rem 1.125rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .contact-link-item:hover {
+      background: rgba(14,165,233,0.15);
+      border-color: var(--teal);
+      color: var(--teal2);
+    }
+
+    .contact-link-icon {
+      font-size: 1.25rem;
+      width: 36px;
+      height: 36px;
+      background: rgba(14,165,233,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+    .btn-submit {
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover { background: var(--teal2); transform: translateY(-1px); }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      background: #080e1a;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 1.75rem 2rem;
+      font-size: 0.8rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .photo-frame { max-width: 260px; margin: 0 auto; }
+      .photo-frame::before { display: none; }
+      .hero-cta { justify-content: center; }
+      .hero-statement { margin: 0 auto 2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ───────────────────────────────────────────── -->
+  <nav>
+    <a href="#hero" class="nav-logo">Benita<span>Vimalathasan</span></a>
+    <ul class="nav-links">
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ── Hero / Professional Statement ───────────────────────── -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">👋 Welcome to my portfolio</div>
+        <h1 class="hero-name">Hi, I'm <span>Benita Vimalathasan </span></h1>
+        <p class="hero-statement">
+         
+          A passionate Software Engineering student at SLTC, dedicated to
+          building impactful digital solutions. I enjoy turning ideas into
+          elegant, functional experiences. My goal is to build innovative solutions 
+          and grow as a successful IT professional.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          <a href="My_CV.pdf" download class="btn btn-outline">📄 Download CV</a>
+        </div>
+      </div>
+       
+        <div class="photo-frame">
+    <img src="Photo.jpeg" alt="Benita"></p>
+</div>
+         
+    
+    </div>
+  </section>
+
+
+  <section id="education">
+    <div class="container">
+      <span class="section-label">Background</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-divider"></div>
+
+
+      <div class="edu-grid">
+
+        <div class="edu-card">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <div class="edu-degree">BSc(Hons) Software Engineering </div>
+            <div class="edu-school">Srilanka Technological Campus · Faculty of Computing</div>
+            <span class="edu-year">2025 – Present</span>
+          </div>
+        </div>
+
+<div class="edu-card">
+  <div class="edu-icon">🏫</div>
+  <div>
+    <div class="edu-degree">G.C.E. Ordinary Level & G.C.E. Advanced Level</div>
+    <div class="edu-school">J/Mahajana College</div>
+    <span class="edu-year">Grade 3 – G.C.E. A/L</span>
+  </div>
+</div>
+ 
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Projects ─────────────────────────────────────────────── -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-label">My Work</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-divider"></div>
+
+      <div class="projects-grid">
+
+        <!-- Project Card 1 -->
+        <div class="project-card">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Tkinter</span>
+              <!-- REPLACE tags with the actual technologies you used -->
+            </div>
+            <div class="project-title">Student Management System</div>
+            <!-- REPLACE with your project name -->
+            <div class="project-desc">
+              Developed a desktop application to manage student records, including adding,updating,deleting,
+and searching student information
+              <!-- REPLACE with your actual project description -->
+            </div>
+            <div class="project-links">
+              <a href="https://drive.google.com/drive/folders/1SB1z3GrWB-Bk2dXggdydORgwK4Q_9SBi?usp=drive_link" target="_blank" class="project-link">
+                ↗ Live Demo
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Achievements ──────────────────────────────────────────── -->
+  <section id="achievements">
+    <div class="container">
+      <span class="section-label">Recognition</span>
+      <h2 class="section-title">Achievements</h2>
+      <div class="section-divider"></div>
+
+      <div class="achievements-list">
+
+        <!-- Achievement 1 -->
+        <div class="achievement-item">
+          <div class="achievement-icon">🏆</div>
+          <div>
+            <div class="achievement-title">Achievements</div>
+            <div class="achievement-desc">
+             
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievement 2 -->
+        <div class="achievement-item">
+          <div class="achievement-icon">🎖️</div>
+          <div>
+            <div class="achievement-title">Hackathon Participant</div>
+            <div class="achievement-desc">
+              Participated in Codemania organized by Sltc Campus
+              And currently participating in Duothan organized by NSBM 
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievement 3 -->
+        <div class="achievement-item">
+          <div class="achievement-icon">⭐</div>
+          <div>
+            <div class="achievement-title">Member of IEEE </div>
+            <div class="achievement-desc">
+              "Participated in JamboIEEE 2026 - Organized by Zone C"
+              "Participated in Forge event organized by the Student branch of IEEE of SLTC"
+              "Participated in the GitGenius organized by the student banch of IEEE of SLTC"
+            </div>
+          </div>
+        </div>
+
+       
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Contact ───────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label" style="color: var(--teal2);">Let's Connect</span>
+      <h2 class="section-title">Contact Me</h2>
+      <div class="section-divider"></div>
+
+      <div class="contact-grid">
+        <!-- Left: info + links -->
+        <div>
+          <p class="contact-intro">
+            I'm always open to new opportunities, collaborations, or just a
+            friendly chat about technology. Feel free to reach out via any of
+            the platforms below!
+            
+          </p>
+
+          <div class="contact-links">
+
+            <!-- GitHub — REQUIRED by the assignment -->
+            <a href="https://github.com/beni2608" target="_blank" class="contact-link-item">
+              <!-- REPLACE yourusername with your actual GitHub username -->
+              <div class="contact-link-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                </svg>
+              </div>
+              GitHub — github.com/beni2608
+            </a>
+
+            <!-- LinkedIn — REQUIRED by the assignment -->
+            <a href="https://www.linkedin.com/in/benita-vimalathasan-6147b8395?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-link-item">
+              <!-- REPLACE yourprofile with your actual LinkedIn profile URL -->
+              <div class="contact-link-icon" style="color: #0a66c2;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+                </svg>
+              </div>
+              LinkedIn — linkedin.com/in/benita-vimalathasan
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:vimalathasanbenita@gmail.com" class="contact-link-item">
+              <!-- REPLACE with your actual email -->
+              <div class="contact-link-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+                </svg>
+              </div>
+              vimalathasanbenita@gmail.com
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Right: simple contact form -->
+        <div>
+          <div class="contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="What would you like to say?"></textarea>
+            </div>
+            
+            <button class="btn-submit" onclick="handleFormSubmit()">Send Message ✉</button>
+            <p id="form-msg" style="font-size:0.8rem; color: var(--teal2); display:none; margin-top:0.5rem;">
+              ✓ Message sent! (Connect Formspree to make this work for real.)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <p>© 2026 Benita Vimalathasan · Built with HTML, CSS & JavaScript · Hosted on GitHub Pages / Vercel</p>
+  </footer>
+
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Simple scroll-fade animation for cards
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.edu-card, .project-card, .achievement-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+
+    // Demo form handler
+    function handleFormSubmit() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const msgEl = document.getElementById('form-msg');
+      if (!name || !email || !msg) {
+        msgEl.textContent = '⚠ Please fill in all fields.';
+        msgEl.style.color = '#f87171';
+        msgEl.style.display = 'block';
+        return;
+      }
+      msgEl.textContent = '✓ Message sent! (Connect Formspree to make this work for real.)';
+      msgEl.style.color = '#34d399';
+      msgEl.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
